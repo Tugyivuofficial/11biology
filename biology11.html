@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Биологи XI — Сурах бичиг</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Noto+Sans+Mongolian&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e0a;
+    --surface: #111711;
+    --surface2: #1a2218;
+    --accent: #4ade80;
+    --accent2: #86efac;
+    --accent3: #bbf7d0;
+    --text: #e8f5e9;
+    --text-dim: #6b8f71;
+    --text-muted: #3d5c42;
+    --border: rgba(74,222,128,0.12);
+    --glow: rgba(74,222,128,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 50% at 20% 20%, rgba(74,222,128,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(34,197,94,0.03) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    background: rgba(10,14,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .nav-back {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: color 0.2s;
+    background: none; border: none;
+  }
+  .nav-back:hover { color: var(--accent); }
+  .nav-back svg { width: 14px; height: 14px; }
+
+  /* ─── HERO ─── */
+  #home-view {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero {
+    padding: 80px 32px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding: 6px 12px;
+    border: 1px solid rgba(74,222,128,0.3);
+    border-radius: 2px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(74,222,128,0.4);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-dim);
+    margin-top: 24px;
+    max-width: 400px;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+  }
+
+  .stat {
+    text-align: left;
+  }
+
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* ─── GRID ─── */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 0 32px;
+    margin-bottom: 24px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    max-width: 1200px;
+    margin: 0 auto 1px;
+    border: 1px solid var(--border);
+  }
+
+  .topic-card {
+    background: var(--surface);
+    padding: 36px 32px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .topic-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--glow);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .topic-card:hover::before { opacity: 1; }
+
+  .topic-card:hover {
+    transform: translateY(-2px);
+    background: var(--surface2);
+  }
+
+  .topic-card:hover .topic-arrow {
+    transform: translate(4px, -4px);
+    color: var(--accent);
+  }
+
+  .topic-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .topic-arrow {
+    width: 18px;
+    height: 18px;
+    color: var(--text-muted);
+    transition: all 0.3s;
+  }
+
+  .topic-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+    filter: grayscale(0.3);
+  }
+
+  .topic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .topic-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .topic-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .topic-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    border: 1px solid rgba(74,222,128,0.2);
+    padding: 3px 8px;
+    border-radius: 1px;
+  }
+
+  /* ─── DETAIL VIEW ─── */
+  #detail-view {
+    display: none;
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+  }
+
+  .detail-hero {
+    padding: 60px 32px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .detail-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .detail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+
+  .detail-intro {
+    font-size: 16px;
+    color: var(--text-dim);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-top: 16px;
+  }
+
+  /* ─── SUBTOPICS ─── */
+  .subtopics-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  .subtopic {
+    border-bottom: 1px solid var(--border);
+    padding: 48px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .subtopic.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .subtopic:last-child { border-bottom: none; }
+
+  @media (max-width: 768px) {
+    .subtopic { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  .subtopic-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .subtopic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .subtopic-body {
+    font-size: 14px;
+    color: #b8d4bb;
+    line-height: 1.85;
+  }
+
+  .subtopic-body p { margin-bottom: 12px; }
+
+  .subtopic-body strong {
+    color: var(--accent2);
+    font-weight: 600;
+  }
+
+  .subtopic-visual {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .subtopic-visual::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .diagram-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* SVG diagrams */
+  .bio-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Key facts box */
+  .key-facts {
+    background: rgba(74,222,128,0.04);
+    border-left: 2px solid var(--accent);
+    padding: 16px 20px;
+    margin-top: 20px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .key-facts-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .key-facts ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .key-facts li {
+    font-size: 13px;
+    color: var(--text-dim);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .key-facts li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+  }
+
+  /* formula/equation styling */
+  .formula {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--accent2);
+    margin: 12px 0;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  .topic-card {
+    animation: fadeInUp 0.5s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .hero > * {
+    animation: fadeInUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero > *:nth-child(2) { animation-delay: 0.1s; }
+  .hero > *:nth-child(3) { animation-delay: 0.15s; }
+  .hero > *:nth-child(4) { animation-delay: 0.2s; }
+
+  /* ─── SCROLL LINE ─── */
+  .progress-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--accent);
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    nav { padding: 14px 20px; }
+    .hero { padding: 60px 20px 48px; }
+    .section-label { padding: 0 20px; }
+    .topics-grid { grid-template-columns: 1fr; }
+    .topic-card { padding: 28px 20px; }
+    .detail-hero { padding: 48px 20px 36px; }
+    .subtopics-container { padding: 0 20px 60px; }
+    .hero-stats { gap: 24px; }
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  .noise {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="progress-line" id="progressLine"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="goHome()">БИО — XI</div>
+  <button class="nav-back" id="navBack" onclick="goHome()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    БУЦАХ
+  </button>
+</nav>
+
+<!-- HOME -->
+<div id="home-view">
+  <div class="hero">
+    <div class="hero-tag">ЕБС • 2024 • XI АНГИ</div>
+    <h1>БИОЛОГИ<br><span>ХИЧЭЭЛ</span></h1>
+    <p class="hero-sub">Амьд биеийн молекулаас экосистем хүртэлх 12 үндсэн сэдэв. Econtent.edu.mn-д суурилсан.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">12</div>
+        <div class="stat-label">СЭДЭВ</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">60+</div>
+        <div class="stat-label">ДЭД СЭДЭВ</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">XI</div>
+        <div class="stat-label">АНГИ</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">— СЭДЭВҮҮД</div>
+
+  <div class="topics-grid" id="topicsGrid"></div>
+</div>
+
+<!-- DETAIL -->
+<div id="detail-view">
+  <div class="detail-hero" id="detailHero"></div>
+  <div class="subtopics-container" id="subtopicsContainer"></div>
+</div>
+
+<script>
+const topics = [
+  {
+    id: 1,
+    icon: "⚗️",
+    title: "Биологийн молекулууд",
+    desc: "Ус, ион, нүүрс ус, уураг, липид, нуклейн хүчил — амьд биеийн химийн үндэс",
+    tags: ["Биохими", "Молекул", "Уураг"],
+    intro: "Амьд биеийн бүх үйл ажиллагаа нь химийн молекулуудаас эхэлдэг. Ус, ион, нүүрс ус, уураг, липид, нуклейн хүчил нь амьдралын гол барилгын элементүүд юм.",
+    subtopics: [
+      {
+        id: "11.1а",
+        title: "Усны биологийн үүрэг",
+        body: `<p>Ус бол амьдралын орчин юм. Бүх амьд биеийн эсийн <strong>60–80%</strong>-ийг ус эзэлдэг.</p>
+        <p>Усны молекул нь хоёр устөрөгч атом ба нэг хүчилтөрөгч атомаас бүрдэх бөгөөд хоорондоо <strong>устөрөгчийн холбоо</strong> үүсгэдэг. Энэ нь усны давтагдашгүй физик шинж чанарыг тодорхойлдог.</p>
+        <p>Ус нь <strong>туйлт молекул</strong> тул олон бодисыг уусгадаг — амьд биед ионуудыг зөөвөрлөхөд нь шаардлагатай. Мөн өндөр дулааны багтаамжтайн улмаас биеийн температурыг тогтворжуулдаг.</p>`,
+        facts: ["Буцлах цэг: 100°C (H-холбоогоор)", "Хөлдөх үед тэлдэг — мөс усны гадарга дээр хөвдөг", "Амьд эсийн уусгагч орчин", "Биохимийн урвалд оролцдог"],
+        diagram: "water"
+      },
+      {
+        id: "11.1б–г",
+        title: "Нүүрс ус",
+        body: `<p>Нүүрс ус нь <strong>C:H:O = 1:2:1</strong> харьцаатай органик молекулууд юм. Энерги хангамж, бүтцийн материал болж ажилладаг.</p>
+        <p><strong>Моносахарид</strong> (глюкоз, фруктоз, галактоз) — хамгийн энгийн нүүрс ус, шууд энерги өгдөг.</p>
+        <p><strong>Дисахарид</strong> — хоёр моносахарид конденсацийн урвалаар гликозидын холбоогоор нэгдэнэ (сахароз, лактоз, мальтоз).</p>
+        <p><strong>Полисахарид</strong> — олон моносахарид нэгдсэн: цардуул (нөөцлөлт), целлюлоз (бүтэц), гликоген (амьтны нөөц).</p>`,
+        facts: ["Глюкоз — амьсгалын гол субстрат", "α-глюкоз → цардуул, гликоген", "β-глюкоз → целлюлоз (эсийн хана)", "Конденсаци: H₂O ялгарна"],
+        diagram: "sugar"
+      },
+      {
+        id: "11.1д",
+        title: "Липид",
+        body: `<p>Липид нь усанд уусдаггүй, органик уусгагчид уусдаг молекулууд юм. Үндсэн бүлэг: <strong>триглицерид</strong>, <strong>фосфолипид</strong>, стероид.</p>
+        <p>Триглицерид нь нэг молекул <strong>глицерол</strong> ба гурван <strong>тосны хүчил</strong>-аас конденсацийн урвалаар үүснэ — эфирийн холбоо үүсэж, 3 молекул ус ялгарна.</p>
+        <p>Фосфолипид нь <strong>эсийн мембраны</strong> үндэс бөгөөд гидрофил толгой ба хоёр гидрофоб сүүлтэй. Усан орчинд давхар давхаргыг аяндаа үүсгэдэг.</p>`,
+        facts: ["1г өөх = 38.9 кДж энерги", "Ханасан тос — зөвхөн нэгдсэн холбоо", "Ханаагүй тос — давхар холбоотой, шингэн", "Фосфолипид: мембраны давхар давхарга"],
+        diagram: "lipid"
+      },
+      {
+        id: "11.1е–ж",
+        title: "Уураг",
+        body: `<p>Уураг нь <strong>амин хүчлүүд</strong>-аас бүтдэг. 20 төрлийн амин хүчил байх бөгөөд тэдгээр нь <strong>пептидийн холбоо</strong>-оор нэгдэн полипептид гинж үүсгэнэ.</p>
+        <p>Уургийн бүтэц 4 түвшинтэй: <strong>анхдагч</strong> (амин хүчлийн дараалал), <strong>хоёрдогч</strong> (α-helix, β-sheet), <strong>гуравдагч</strong> (орон зайн нугарал), <strong>дөрөвдөгч</strong> (хэд хэдэн гинж).</p>
+        <p>Биологийн үүрэг маш олон: энзим, дааврын рецептор, бүтцийн уураг (коллаген), зөөвөрлөгч (гемоглобин), дархлааны уураг (антибиет).</p>`,
+        facts: ["20 амин хүчил → хязгааргүй олон уураг", "Пептид холбоо: —CO—NH—", "Денатурац: гуравдагч бүтэц эвдэрнэ", "pH, температур нөлөөлнө"],
+        diagram: "protein"
+      },
+      {
+        id: "11.1з–н",
+        title: "Нуклейн хүчил",
+        body: `<p><strong>ДНХ</strong> (дезоксирибонуклейн хүчил) нь генетик мэдээллийг хадгалах, <strong>РНХ</strong> нь уургийн нийлэгжлийг удирдах үүрэгтэй.</p>
+        <p>Нуклеотид нь: пентоз чихэр + фосфат + азотын суурь. ДНХ-д: А–Т, Г–Ц хоорондоо устөрөгчийн холбоотой хос суурийн зарчим. Давхар мушгиа бүтэцтэй.</p>
+        <p>РНХ-ийн төрлүүд: <strong>mРНХ</strong> (шифрийг зөөх), <strong>tРНХ</strong> (амин хүчил зөөх), <strong>rРНХ</strong> (рибосомын бүтэц).</p>`,
+        facts: ["ДНХ: хоёр гинжит давхар мушгиа", "А=Т (2 холбоо), Г≡Ц (3 холбоо)", "Хүний геном: ~3 тэрбум хос суурь", "Нэг эсэд ~2м ДНХ"],
+        diagram: "dna"
+      }
+    ]
+  },
+  {
+    id: 2,
+    icon: "🔬",
+    title: "Энзим",
+    desc: "Биологийн катализаторын бүтэц, үйл ажиллагаа, саатуулагч",
+    tags: ["Катализатор", "Уураг", "Урвал"],
+    intro: "Энзим нь амьд биеийн химийн урвалуудыг хурдасгадаг уургийн гаралтай биологийн катализаторууд. Тэдгүйгээр амьдрал боломжгүй.",
+    subtopics: [
+      {
+        id: "11.2а",
+        title: "Энзимийн шинж чанар",
+        body: `<p>Энзим нь <strong>уургийн гаралтай</strong> макромолекул бөгөөд бодисын солилцооны урвалуудыг хурдасгадаг. Урвалын эцэст өөрчлөгдөлгүй үлддэг.</p>
+        <p>Энзим бүр <strong>идэвхтэй төвтэй</strong> — энд субстрат холбогдоно. Идэвхтэй төвийн хэлбэр нь тодорхой субстратад л тохирдог (<strong>түлхүүр-цоожны зарчим</strong>).</p>
+        <p>Ихэнх энзимийн нэр <strong>-аза</strong> дагавраар төгсдөг: сахараза, амилаза, протеаза, липаза.</p>`,
+        facts: ["Специфик: зөвхөн нэг субстратад үйлчилнэ", "Урвалаас өөрчлөгдөлгүй гарна", "pH, T нөлөөлнө", "Коэнзим: органик биш коффакторууд"],
+        diagram: "enzyme"
+      },
+      {
+        id: "11.2б–в",
+        title: "Энзим–Субстратын харилцан үйлчлэл",
+        body: `<p>Энзим (E) субстраттай (S) холбогдоод <strong>ES комплекс</strong> үүсгэнэ, дараа нь бүтээгдэхүүн (P) болж задарна.</p>
+        <p><strong>Индуцированы таарал</strong> онолоор идэвхтэй төвийн хэлбэр субстраттай таарахдаа бага зэрэг өөрчлөгддөг — гартаа бэлэгний хайрцагтай адил.</p>
+        <p><strong>Идэвхжлийн энерги</strong>-ийг бууруулснаар урвалын хурдыг нэмэгдүүлдэг. Энзимгүй урвалд өндөр EA шаардагдана.</p>`,
+        facts: ["E + S ⇌ ES ⇌ E + P", "Vmax: энзим бүрэн ханасан үеийн хурд", "Km: идэвхийн хагасыг гаргах субстратын хэмжээ", "T↑ → хурд↑, гэхдээ ≥40°С денатурац"],
+        diagram: "enzymekinetics"
+      },
+      {
+        id: "11.2д–е",
+        title: "Энзимийн саатуулагч",
+        body: `<p><strong>Өрсөлдөөнт саатуулагч</strong>: субстраттай бүтцийн ижил, идэвхтэй төвийг эзлэн байдаг. Субстратын концентраци нэмбэл зарим хэмжээнд хурдыг сэргээж болно.</p>
+        <p><strong>Өрсөлдөөнгүй саатуулагч</b>: энзимийн өөр хэсэгт холбогдоод идэвхтэй төвийн хэлбэрийг өөрчилнэ. Субстрат нэмэн сэргээж болохгүй.</p>
+        <p>Зарим хор, антибиотик энзимийн саатуулагч болж ажилладаг — жишээ нь пенициллин нь бактерийн эсийн хана үүсгэх энзимийг саатуулна.</p>`,
+        facts: ["Эргэдэг саатуулагч: сул холбоо", "Эргэдэггүй: ковалент холбоо", "Аллостерик: өөр сайтад нөлөөлнө", "Зарим хор — эргэдэггүй саатуулагч"],
+        diagram: "inhibitor"
+      }
+    ]
+  },
+  {
+    id: 3,
+    icon: "🔵",
+    title: "Эсийн бүтэц",
+    desc: "Прокариот ба эукариот эс, органеллуудын бүтэц, үүрэг",
+    tags: ["Эс", "Органелл", "Микроскоп"],
+    intro: "Эс бол амьдралын үндсэн нэгж. Прокариот ба эукариот эсүүдийн бүтэц, органеллуудын үүрэг, эсийн харьцуулалт.",
+    subtopics: [
+      {
+        id: "11.3а",
+        title: "Прокариот эс",
+        body: `<p>Прокариот эс нь <strong>цөмгүй</strong>, бактери болон архей хамаарна. Ихэнхдээ диаметр <strong>1–10 мкм</strong> хэмжээтэй.</p>
+        <p>Бүтэц: <strong>эсийн мембран</strong>, цитоплазм, нуклеоид (ДНХ бүхий бүс), рибосом, эсийн хана (пептидогликан), зарим нь флагелл, плазмид агуулна.</p>
+        <p>Мембранд холбогдсон органелл байдаггүй. Бодисын солилцоо нь мембран дээр явагдана.</p>`,
+        facts: ["Цөм байхгүй — нуклеоид бүс", "70S рибосом", "Эсийн хана: пептидогликан", "Хэмжээ: 1–10 мкм"],
+        diagram: "prokaryote"
+      },
+      {
+        id: "11.3б",
+        title: "Эукариот эс",
+        body: `<p>Эукариот эс нь <strong>цөмтэй</strong>, мембранаар хашигдсан органеллуудтай. Ургамал, амьтан, мөөг, протист хамаарна.</p>
+        <p>Гол органеллууд: <strong>цөм</strong> (ДНХ хадгалах), <strong>митохондри</strong> (АТФ үйлдвэрлэл), <strong>рибосом</strong> (уургийн нийлэгжил), <strong>ЭР</strong> (гөлгөр ба барзгар), <strong>Гольджийн аппарат</strong> (шүүрлийн замар), <strong>лизосом</strong> (задрал).</p>
+        <p>Ургамлын эсэд нэмж: <strong>хлоропласт</strong>, эсийн хана (целлюлоз), том вакуол.</p>`,
+        facts: ["80S рибосом (эукариот)", "Митохондрийн дотор давхарга — криста", "Хлоропласт: фотосинтез", "ЭПТ: дотоод тээврийн систем"],
+        diagram: "eukaryote"
+      },
+      {
+        id: "11.3в",
+        title: "Прокариот ба Эукариот харьцуулалт",
+        body: `<p>Хоёр эсийн үндсэн ялгаа нь цөмийн байгаа эсэх бөгөөд үүнээс гадна хэмжээ, нарийн бүтэцээрээ ихэд ялгаана.</p>
+        <p><strong>Ижил тал:</strong> хоёулаа мембрантай, ДНХ-тэй, рибосомтой, цитоплазмтай, бодисын солилцоо явагддаг.</p>
+        <p>Эукариотын цөм нь давхар мембранаар хашигдсан, <strong>цөмийн нүх</strong>-өөр РНХ гарна. Хромосом гисстоны уургаар ороосон байдаг.</p>`,
+        facts: ["Прокариот: 1–10 мкм", "Эукариот: 10–100 мкм", "Хоёулаа: мембран, ДНХ, рибосом", "Эукариот: мембранаар хашигдсан органелл"],
+        diagram: "comparison"
+      }
+    ]
+  },
+  {
+    id: 4,
+    icon: "🌊",
+    title: "Эсийн мембран ба зөөвөрлөлт",
+    desc: "Шингэн мозайк загвар, идэвхгүй ба идэвхтэй зөөвөрлөлт",
+    tags: ["Мембран", "Осмос", "Диффуз"],
+    intro: "Эсийн мембран нь амьд биеийн хамгийн гайхамшигтай бүтэц — хагас нэвтрэмхий шигшүүр болж, эсийн орчны тэнцвэрийг хадгалдаг.",
+    subtopics: [
+      {
+        id: "11.4а",
+        title: "Шингэн Мозайк загвар",
+        body: `<p>Singer & Nicolson (1972)-ын загварын дагуу мембран нь <strong>фосфолипидийн давхар давхарга</strong>-аас бүрдэх бөгөөд дотор нь уургийн молекулууд шингэн байдалтай хөдөлж байдаг.</p>
+        <p>Гидрофил толгойнууд гадна-доош харж, гидрофоб сүүлнүүд дотогш. Уургийн 2 төрөл: <strong>интегральны</strong> (бүхэлдээ шигтгэгдсэн) ба <strong>перифераль</strong> (гадаргуун).</p>
+        <p>Холестерол нь мембраны шингэн чанарыг тохируулна — дулаанд хэт шингэн, хүйтэнд хэт хатуу болохоос хамгаална.</p>`,
+        facts: ["Зузаан: ~7–8 нм", "Фосфолипид 37°С-д чөлөөтэй хөдөлнө", "Гликопротейн: рецептор, танимж", "Ион суваг: Na⁺/K⁺ дамжуулдаг"],
+        diagram: "membrane"
+      },
+      {
+        id: "11.4б",
+        title: "Идэвхгүй зөөвөрлөлт",
+        body: `<p><strong>Диффуз</strong>: молекулууд өндөр концентрацаас бага концентраци руу чөлөөтэй шилжинэ — энерги зарцуулдаггүй. О₂, СО₂ ийм байдлаар мембранаар нэвтрэнэ.</p>
+        <p><strong>Осмос</strong>: ус нь хагас нэвтрэмхий мембраны дагуу бага усны потенциалаас (их уусмалын сторон руу) шилждэг.</p>
+        <p><strong>Хөнгөвчилсөн диффуз</strong>: уургийн суваг эсвэл зөөгч уургаар хурдан шилжинэ, энерги хэрэггүй.</p>`,
+        facts: ["Диффуз: нэвтрэмхий молекулд (O₂, CO₂)", "Осмос: ус — мембраны зөвшөөрсөн зам", "Аквапорин: ус хурдан нэвтрүүлэх суваг", "Усны потенциал: Ψ = Ψs + Ψp"],
+        diagram: "diffusion"
+      },
+      {
+        id: "11.4в",
+        title: "Идэвхтэй зөөвөрлөлт",
+        body: `<p>Идэвхтэй зөөвөрлөлт нь <strong>АТФ энерги</strong> зарцуулж, концентрацийн градиентийн эсрэг молекулуудыг шилжүүлдэг.</p>
+        <p><strong>Na⁺/K⁺ насос</strong>: 3 Na⁺ гаргаж, 2 K⁺ оруулдаг, АТФ зарцуулна — мэдрэлийн импульсийн үндэс.</p>
+        <p><strong>Эндоцитоз</strong>: том молекулыг мембранаар ороож оруулна (фагоцитоз, пиноцитоз). <strong>Экзоцитоз</strong>: гадагш гаргана.</p>`,
+        facts: ["АТФ → АДФ + Pi (энерги)", "Na⁺/K⁺ насос: мэдрэлийн потенциал", "Фагоцитоз: тоос идэх эс", "Ko-зөөвөрлөлт: 2 субстрат нэгэн зэрэг"],
+        diagram: "activetransport"
+      }
+    ]
+  },
+  {
+    id: 5,
+    icon: "🔄",
+    title: "Эсийн хуваагдал",
+    desc: "Митоз, мейоз — эсийн мөчлөг, хромосомын хуваарилалт",
+    tags: ["Митоз", "Мейоз", "Хромосом"],
+    intro: "Эсийн хуваагдал бол амьдралын тасралтгүй байдлын гол механизм. Митоз өсөлтөд, мейоз бэлгийн эсийн үүсэлд хэрэглэгддэг.",
+    subtopics: [
+      {
+        id: "11.5а",
+        title: "Эсийн мөчлөг",
+        body: `<p>Эсийн мөчлөг нь <strong>интерфаз</strong> (G1, S, G2) ба <strong>митоз</strong> гэсэн хоёр үндсэн үе шатаас бүрдэнэ.</p>
+        <p>Интерфазын S үе шатанд <strong>ДНХ-ийн репликаци</strong> явагдана — хромосом бүр хоёр дахиас болдог. G1, G2 — эс өсч, бэлтгэл ажил явагдана.</p>
+        <p>Митоз нь 4 үе шаттай: <strong>профаз</strong>, <strong>метафаз</strong>, <strong>анафаз</strong>, <strong>телофаз</strong>.</p>`,
+        facts: ["G1: өсөлт, уураг нийлэгжил", "S: ДНХ хоёрдуулна", "G2: митозын бэлтгэл", "Митоз: ~1 цаг"],
+        diagram: "cellcycle"
+      },
+      {
+        id: "11.5б",
+        title: "Митоз",
+        body: `<p>Митоз нь <strong>соматик эсийн</strong> хуваагдал бөгөөд хоёр охин эс үүснэ — хромосомын тоо хэвээр (2n→2n).</p>
+        <p><strong>Профаз</strong>: хромосом харагдана, ахроматиний веретен үүснэ.<br><strong>Метафаз</strong>: хромосомууд дунд хавтгайд жагсана.<br><strong>Анафаз</strong>: хромосомууд туйл руу татагдана.<br><strong>Телофаз</strong>: хоёр цөм үүснэ, цитокинез явагдана.</p>`,
+        facts: ["Эцсийн үр дүн: 2 диплоид эс", "Клонжуулалт, өсөлт, нөхөн сэргэлт", "Хромосомын тоо: 2n→2n", "Цитокинез: эсийн цитоплазм хуваагдал"],
+        diagram: "mitosis"
+      },
+      {
+        id: "11.5в",
+        title: "Мейоз",
+        body: `<p>Мейоз нь <strong>бэлгийн эс</strong> (гамет) үүсгэх хуваагдал — 2 удаа хуваагдаж, 4 гаплоид эс (n) үүснэ.</p>
+        <p>Мейоз I-д гомологи хромосомууд тусгаарлагдана. <strong>Кроссинговер</strong>: профаз I-д гомологи хромосомууд солилцоно — генетик олон янз байдлыг нэмэгдүүлнэ.</p>
+        <p>Мейоз II нь митозтой адил. Эцэст 4 гаплоид гамет үүснэ.</p>`,
+        facts: ["2n → 4 × n", "Кроссинговер → генетик олон янз", "Спермий ба өндгөн эсийн үүсэл", "Тетрад: нэг хромосомын 4 хроматид"],
+        diagram: "meiosis"
+      }
+    ]
+  },
+  {
+    id: 6,
+    icon: "🧬",
+    title: "Уургийн генетик хяналт",
+    desc: "ДНХ репликаци, транскрипц, трансляц — ген-уургийн урсгал",
+    tags: ["ДНХ", "РНХ", "Уураг"],
+    intro: "Генетик мэдээлэл ДНХ-аас РНХ-ийн тусламжтайгаар уурагт хувирдаг. Энэ бол амьдралын үндсэн урсгал.",
+    subtopics: [
+      {
+        id: "11.6а",
+        title: "ДНХ-ийн репликаци",
+        body: `<p>Репликаци нь <strong>S үе шатанд</strong> явагдаж, ДНХ-ийн хоёр гинж тус бүр шинэ нөхөр гинжийг загвар болж үүсгэнэ — <strong>хагас хамгаалагдсан загвар</strong>.</p>
+        <p>Үйлдэгч энзимүүд: <strong>геликаза</strong> (гинжийг задлах), <strong>ДНХ полимераза</strong> (шинэ гинж нийлэгжүүлэх), <strong>лигаза</strong> (фрагментийг холбох).</p>
+        <p>Нийлэгжил нь <strong>5'→3' чиглэлд</strong> явагдана. Удирдагч гинж тасралтгүй, хоцорч буй гинж Оказакийн фрагментээр.</p>`,
+        facts: ["Хагас хамгаалагдсан: нэг хуучин + нэг шинэ гинж", "Репликацийн эх: олон цэгээс эхэлнэ", "Праймер: РНХ-ийн эхлэлийн хэрчим", "Оказакийн фрагмент: 100–200 нуклеотид"],
+        diagram: "replication"
+      },
+      {
+        id: "11.6б",
+        title: "Транскрипц",
+        body: `<p>Транскрипц гэдэг нь ДНХ-ийн гений дарааллыг <strong>мРНХ</strong>-д хуулдаг процесс. Цөмд явагдана.</p>
+        <p><strong>РНХ полимераза</strong> нь промотороос эхэлж, ДНХ-ийн нэг гинжийг загвар болгон уридин нуклеотидуудыг нэмж мРНХ үүсгэнэ.</p>
+        <p>Эукариотод мРНХ <strong>сплайсинг</strong>-аар боловсрогдоно: интрон хасагдаж, экзонууд нэгддэг. Тагнуул (5') ба сүүлт (3'poly-A) нэмэгдэнэ.</p>`,
+        facts: ["A→U, T→A, G→C, C→G (РНХ-д)", "Промотор: TATA box бүс", "Интрон: хасагдах хэсэг", "Экзон: уургийн код агуулна"],
+        diagram: "transcription"
+      },
+      {
+        id: "11.6в",
+        title: "Трансляц",
+        body: `<p>Трансляц нь мРНХ-ийн <strong>кодон</strong>-уудыг амин хүчлийн дарааллд хувиргадаг. Рибосом дээр явагдана.</p>
+        <p>tРНХ нь <strong>антикодон</strong>-оороо мРНХ-ийн кодонд таарч амин хүчлийг авчирна. Рибосомын A (шинэ), P (пептид), E (гарах) гэсэн гурван тор байдаг.</p>
+        <p>Нэг кодон = 3 суурь = 1 амин хүчил. <strong>UAA, UAG, UGA</strong> — зогсоолын кодон.</p>`,
+        facts: ["AUG — эхлэлийн кодон (метионин)", "64 кодон → 20 амин хүчил + 3 зогсоол", "Рибосом: 60S + 40S (эукариот)", "Полирибосом: олон рибосом нэгэн зэрэг"],
+        diagram: "translation"
+      }
+    ]
+  },
+  {
+    id: 7,
+    icon: "🌿",
+    title: "Ургамлын зөөвөрлөлт",
+    desc: "Ксилем, флоэм, транспираци, усны потенциал",
+    tags: ["Ксилем", "Флоэм", "Ус"],
+    intro: "Ургамал хэрхэн ус ба шим тэжээлийг дамжуулдаг вэ? Ксилем ба флоэмийн бүтэц, ажиллах зарчим.",
+    subtopics: [
+      {
+        id: "11.7а–б",
+        title: "Ксилем ба Флоэм",
+        body: `<p><strong>Ксилем</strong>: ус ба эрдэс давсыг доороос дээш (үндэсээс навч хүртэл) дамжуулдаг. Судасны эс ба трахеидаас бүрдэнэ — нас барсан эсүүд, зузаан хана.</p>
+        <p><strong>Флоэм</strong>: навчинд фотосинтезийн явцад үүссэн органик нэгдлийг (сахароз) зөөдөг. Хүрэлцэгч эс ба шигшүүрийн хоолойгоос бүрдэнэ — амьд эсүүд.</p>`,
+        facts: ["Ксилем: нэг чиглэлд (доош→дээш)", "Флоэм: хоёр чиглэлд зөөнө", "Ксилем эс нас барсан, хоосон, нягт", "Флоэм: шигшүүрийн хавтанаар холбоотой"],
+        diagram: "xylem"
+      },
+      {
+        id: "11.7г–е",
+        title: "Усны зам: Үндэсээс навч хүртэл",
+        body: `<p>Ус хөрсөөс <strong>осмосоор</strong> үндэсний үсэнцрийн эсэд орно. Эндэс руу орцын бор, тэндээс ксилемд шилжинэ.</p>
+        <p>Ксилемд ус дээш өргөгдөхөд <strong>3 хүч</strong> нөлөөлнө: транспирацийн суурилалт (навчнаас ус ялгарах), ус дамжуулалтын (бусдаа татах) хүч, үндэсний даралт.</p>
+        <p><strong>Транспираци</strong>: навчны агаар жалга (stomata)-аар ус уурших процесс. Агаарын чийглэг, температур, салхи нөлөөлнө.</p>`,
+        facts: ["Транспираци: навчны бүх усны 99%", "Агаар жалга: CO₂ орох, H₂O гарах", "Усны потенциал: Ψ = Ψs + Ψp", "Завийн хэлбэрийн эс: stomata хянана"],
+        diagram: "transport"
+      },
+      {
+        id: "11.7и–к",
+        title: "Флоэмийн масс урсгал",
+        body: `<p>Флоэмд сахароз <strong>идэвхтэй зөөвөрлөлтөөр</strong> навчнаас (ачааллах цэг) шигшүүрийн хоолойд орно. Осмосоор ус орж <strong>даралт нэмэгдэнэ</strong>.</p>
+        <p>Хэрэглэгч эрхтэн (үндэс, жимс) дотор сахароз хэрэглэгдэх тусам концентраци буурч, ус гарч даралт буурна. <strong>Даралтын зөрүүгээр</strong> урсгал үүснэ.</p>`,
+        facts: ["Ачааллах цэг: навч (фотосинтез)", "Буулгах цэг: үндэс, жимс, боргоцой", "Ус: ксилемээс флоэмд шилждэг", "Масс урсгал: Münch загвар"],
+        diagram: "phloem"
+      }
+    ]
+  },
+  {
+    id: 8,
+    icon: "❤️",
+    title: "Амьтны зөөвөрлөлт",
+    desc: "Хөхтний цусны эргэлт, зүрхний бүтэц, цусны бүрэлдэхүүн",
+    tags: ["Цус", "Зүрх", "Эргэлт"],
+    intro: "Хөхтөн амьтны цусны эргэлтийн систем хэрхэн ажилладаг вэ? Хаалттай, хоёр тойрогт цусны эргэлт.",
+    subtopics: [
+      {
+        id: "11.8а",
+        title: "Хөхтний цусны эргэлт",
+        body: `<p>Хөхтөн амьтан <strong>хаалттай, хоёр тойрог</strong>-т цусны эргэлттэй. Зүрх нь <strong>4 тасалгаатай</strong>: 2 тосгуур (зүүн, баруун) + 2 ховдол.</p>
+        <p><strong>Том тойрог</strong>: зүүн ховдолоос аорт→биеийн эрхтэн→хурч судас→баруун тосгуур.<br><strong>Жижиг тойрог</strong>: баруун ховдолоос уушиг→тусгагдсан цус→зүүн тосгуур.</p>
+        <p>Зүрхний хавхлагууд нь цусны урвуу урсгалаас сэргийлнэ.</p>`,
+        facts: ["Амрах үеийн зүрхний цохилт: 60–80/мин", "Аорт — хамгийн том артери", "Артери: зузаан ханатай, ховдолоос гарна", "Вен: нимгэн ханатай, тосгуурт орно"],
+        diagram: "heart"
+      },
+      {
+        id: "11.8б",
+        title: "Цус — Бүрэлдэхүүн ба үүрэг",
+        body: `<p>Цус нь <strong>4 бүрэлдэхүүн</strong>-тэй: улаан эс (эритроцит), цагаан эс (лейкоцит), ялтас (тромбоцит), сийвэн (плазма).</p>
+        <p><strong>Улаан эс</strong>: гемоглобин агуулж O₂ зөөдөг. Цөмгүй, дискэн хэлбэртэй — гадаргуугийн талбай их. Нэг гемоглобин 4 O₂ зөөж чаддаг.</p>
+        <p><strong>Цагаан эс</strong>: дархлааны хариу үйлдэл. <strong>Ялтас</strong>: цусны бүлэгнэлт. <strong>Сийвэн</strong>: шим тэжээл, гормон, цусны бүлэгнэлтийн хүчин зүйл.</p>`,
+        facts: ["Нэг улаан эс: ~270 сая гемоглобин", "Гемоглобин: Fe²⁺ агуулна", "О₂-HbO₂: окcигемоглобин", "CO₂-ийн 70% бикарбонатаар зөөгдөнө"],
+        diagram: "blood"
+      }
+    ]
+  },
+  {
+    id: 9,
+    icon: "💨",
+    title: "Хийн солилцоо",
+    desc: "Амьсгалын систем, хийн диффуз, тамхины нөлөө",
+    tags: ["Амьсгал", "О₂", "СО₂"],
+    intro: "Хүн ба ургамалд хийн солилцоо хэрхэн явагддаг вэ? Уушигны бүтэц, хийн диффузийн механизм.",
+    subtopics: [
+      {
+        id: "11.9а",
+        title: "Амьтан ба ургамалд хийн зөөвөрлөлт",
+        body: `<p>Хийн солилцоо нь <strong>диффузийн</strong> зарчмаар явагддаг — O₂ их концентрацаас бага концентрац руу нэвтэрнэ.</p>
+        <p>Ургамалд: навчны агаар жалга→эс хоорондын зайгаар→эс рүү. Фотосинтезийн явцад O₂ гарч, CO₂ ордог. Харанхуйд эсрэгээр.</p>
+        <p>Хүнд: амьсгалын зам→уушиг→альвеол→цус. Альвеолын нимгэн хана (нэг эсийн давхарга) болон капиллярын нягт сүлжээ нь хийн солилцооны гол газар.</p>`,
+        facts: ["Альвеолын нийт гадаргуу: 70м²", "Нимгэн хана: зөвхөн 0.2 мкм", "Уушиг: ~300 сая альвеол", "CO₂: бикарбонат болон уусмал байдлаар"],
+        diagram: "gasexchange"
+      },
+      {
+        id: "11.9б–г",
+        title: "Амьсгалын эрхтний бүтэц",
+        body: `<p>Амьсгалын систем: <strong>хамар→залгиур→мөгөөрс→гуурсан хоолой→уушиг→альвеол</strong>.</p>
+        <p>Мөгөөрс нь <strong>мөгөөрсний гогцоо</strong>-оор тогтоогдсон, нарийсахаас хамгаалдаг. Гуурсан хоолойн салстын хавтгай эсүүд хог тортгийг гаргана.</p>
+        <p><strong>Тамхи</strong>: нийлэг хар давирхай, никотин, нүүрстөрөгчийн дутуу исэл (CO) агуулна. Альвеолын ханыг эвдэж (эмфизем), хавдар үүсгэнэ.</p>`,
+        facts: ["Хамар: чийгшүүлэх, дулаацуулах, шүүх", "Диафрагм: амьсгалах булчин", "Тамхи: 4000+ химийн нэгдэл", "CO: гемоглобинд O₂-с 200 дахин сайн холбогдоно"],
+        diagram: "lungs"
+      }
+    ]
+  },
+  {
+    id: 10,
+    icon: "🦠",
+    title: "Өвчний тухай ойлголт",
+    desc: "Өвчин үүсгэгч, антибиотик, халдварт болон халдварт бус өвчин",
+    tags: ["Бактери", "Вирус", "Антибиотик"],
+    intro: "Өвчний шалтгаан, дамжих зам, антибиотикийн үйлчилгээ ба бактерийн дасал эсэргүүцэл.",
+    subtopics: [
+      {
+        id: "11.10а",
+        title: "Өвчин үүсгэгч, дамжих зам",
+        body: `<p>Халдварт өвчин үүсгэгчид: <strong>бактери</strong>, <strong>вирус</strong>, мөөг, хачиг (паразит). Тэдгээрийг <strong>патоген</strong> гэнэ.</p>
+        <p>Дамжих зам: агаарын дусал, хоол усны замаар, хамааралтай харилцаа, цусны шилжүүлэг, вектор (шавьж). Жишээ нь халуун хумхаа — Anopheles москит вектор.</p>
+        <p>Хүний биеийн эхний хамгаалалт: арьс, салст, нулимас, цус. ДОХ — ХДХВ-ийн цусны замаар дамжина.</p>`,
+        facts: ["Бактери: прокариот, антибиотикт мэдрэмтгий", "Вирус: эсгүй, зөвхөн эсэд нөхөн үрждэг", "Инкубацийн үе: халдвар орсоноос шинж илрэх хүртэл", "Эпидеми→пандеми: өргөн тархалт"],
+        diagram: "pathogen"
+      },
+      {
+        id: "11.10б–в",
+        title: "Антибиотик",
+        body: `<p>Антибиотик нь <strong>бактерид</strong> үйлчилдэг, вирусд үгүй. Хэт их хэрэглэснээр <strong>дасал эсэргүүцэл</strong> үүснэ.</p>
+        <p>Үйлчлэлийн механизм: эсийн хана үүсгэх энзимийг саатуулна (пенициллин), рибосомыг гажуудуулна (стрептомицин), мембраныг эвдэнэ.</p>
+        <p>Дасал эсэргүүцэл: мутаци болон генийн хэвтээ дамжуулалтаар (плазмид) тархдаг — эмнэлгийн нэн чухал асуудал.</p>`,
+        facts: ["Пенициллин: анхны антибиотик (A.Fleming, 1928)", "Бактери: мутациар резистент болно", "Вирусын халдварт антибиотик хэрэгдэхгүй", "Антибиотикийн хэт хэрэглээ хориглогдоно"],
+        diagram: "antibiotic"
+      },
+      {
+        id: "11.10в–г",
+        title: "Халдварт ба халдварт бус өвчин",
+        body: `<p><strong>Халдварт өвчин</strong>: нян, вирусын шалтгаант, дамждаг (сүрьеэ, томуу, ДОХ, хумхаа). Хамгаалалт: вакцинжуулалт, эрүүл ахуй, эмчилгээ.</p>
+        <p><strong>Халдварт бус өвчин</strong>: удамшил, хооллолт, амьдралын хэв маягтай холбоотой — зүрх судасны өвчин, хавдар, чихрийн шижин, амьсгалын өвчин.</p>
+        <p>Ихэнх зүрх судасны өвчин: <strong>атеросклероз</strong> — артерийн хананд холестерол хуримтлагдах.</p>`,
+        facts: ["Сүрьеэ: Mycobacterium tuberculosis", "ДОХ: дархлааны системийг устгана", "Хумхаа: Plasmodium паразит", "Зүрхний өвчин: дэлхийн 1-р тархалт"],
+        diagram: "disease"
+      }
+    ]
+  },
+  {
+    id: 11,
+    icon: "🛡️",
+    title: "Дархлаа",
+    desc: "Фагоцит, лимфоцит, антибиет, вакцинжуулалт, дархлааны эмгэг",
+    tags: ["Дархлаа", "Антибиет", "Вакцин"],
+    intro: "Биеийн хамгаалалтын систем яаж ажилладаг вэ? Тодорхой бус ба тодорхой дархлаа, вакцинжуулалтын ач холбогдол.",
+    subtopics: [
+      {
+        id: "11.11а–б",
+        title: "Дархлааны хариу үйлдэл",
+        body: `<p>Дархлаа хоёр шатлалтай: <strong>тодорхойгүй (байгалийн)</strong> ба <strong>тодорхой (олдмол)</strong>.</p>
+        <p>Тодорхойгүй дархлаа: арьс, салст, фагоцитоз, үрэвсэлт хариу. <strong>Фагоцит эс</strong> (нейтрофил, макрофаг) нь патогенийг залгина — лизосомоор задлана.</p>
+        <p>Тодорхой дархлаа: <strong>Т-лимфоцит</strong> (эсийн дархлаа) ба <strong>В-лимфоцит</strong> (хуморальный дархлаа). В-лимфоцит плазмын эс болж <strong>антибиет</strong> үйлдвэрлэнэ.</p>`,
+        facts: ["MHC: эс дээрх таних тэмдэг", "Т-хелпер: дархлааны урвалыг удирдана", "Т-киллер: халдварт эсийг устгана", "Плазмын эс: антибиет нийлэгжүүлнэ"],
+        diagram: "immune"
+      },
+      {
+        id: "11.11б",
+        title: "Антибиет ба Эсрэг бие",
+        body: `<p><strong>Антибиет</strong> (антитело) нь В-лимфоцитаас үүсэх Y хэлбэртэй уургийн молекул. Антиген-антибиетийн таарал нь <strong>түлхүүр-цоожны</strong> зарчмаар явагдана.</p>
+        <p>Антибиет нь 4 полипептид гинжтэй (2 хүнд + 2 хөнгөн), сүүл хэсэг нь фагоцитыг идэвхжүүлдэг (<strong>опсонизаци</strong>).</p>
+        <p><strong>Санамжийн эс</strong>: анхны дархлааны хариуны дараа үүссэн В-эсүүд. Дахин халдварт хурдан, хүчтэй хариу гаргана — вакцинжуулалтын үндэс.</p>`,
+        facts: ["5 класс антибиет: IgG, IgM, IgA, IgE, IgD", "IgG: хамгийн элбэг (70%)", "Антибиет → комплемент системийг идэвхжүүлнэ", "Моноклон антибиет: лаборатори"],
+        diagram: "antibody"
+      },
+      {
+        id: "11.11в",
+        title: "Вакцин ба Дархлааны эмгэг",
+        body: `<p><strong>Вакцин</strong>: суларсан, идэвхгүй болгосон, эсвэл патогений хэсгийг тарьж санамжийн эс үүсгэнэ. Дахин халдварт хурдан хариу.</p>
+        <p><strong>Аллерги</strong>: IgE-р дамжсан мэдрэмтгийлэл — хор хавдрын бус молекулд хэт хариу үйлдэл. Гистамин ялгарна.</p>
+        <p><strong>Аутоиммун өвчин</strong>: дархлааны систем өөрийн эсийг халдлагдана (чихрийн шижин 1-р хэлбэр, ревматоид артрит). <strong>AIDS</strong>: ХДХВ T-хелпер эсийг устгаж, дархлааг сулруулна.</p>`,
+        facts: ["Вакцин: Эдвард Дженнер (1796) цэцэг", "Аллергийн шинж: гистамин", "AIDS: CD4+ Т-эсийн тоо<200/мкл", "Аутоиммун: дархлаа өөртөө эсрэг"],
+        diagram: "vaccine"
+      }
+    ]
+  },
+  {
+    id: 12,
+    icon: "🌍",
+    title: "Экосистем",
+    desc: "Биотик, абиотик хүчин зүйл, хоол хүнсний хэлхээ, энергийн урсгал",
+    tags: ["Экологи", "Хоол хэлхээ", "Биом"],
+    intro: "Экосистем гэдэг нь нэг орчинд амьдарч буй бүх организм ба тэдгээрийн амьгүй орчны харилцан хамааралтай систем.",
+    subtopics: [
+      {
+        id: "Экос.а",
+        title: "Экосистемийн бүтэц",
+        body: `<p>Экосистем нь <strong>биотик</strong> (амьд) ба <strong>абиотик</strong> (амьгүй) хүчин зүйлүүдээс бүрдэнэ.</p>
+        <p>Трофик түвшин: <strong>үйлдвэрлэгч</strong> (ногоон ургамал, фотосинтез) → <strong>хэрэглэгч</strong> (1-р, 2-р, 3-р эрэмбийн) → <strong>задлагч</strong> (бактери, мөөг).</p>
+        <p>Хоол хүнсний хэлхээ ба сүлжээ. Хоол хүнсний пирамид — энерги, биомасс, тоо.</p>`,
+        facts: ["Фотосинтез: нарны энергийг хадгалах", "10% дүрэм: дараагийн түвшинд", "Задлагч: материалыг давтан ашиглана", "Биом: климаксийн экосистем"],
+        diagram: "ecosystem"
+      },
+      {
+        id: "Экос.б",
+        title: "Энергийн урсгал",
+        body: `<p>Нарны энерги → фотосинтез → химийн энерги (глюкоз) → хоол хүнсний хэлхээгээр дамжина. Дулаан болон алдагдах <strong>10%-ийн дүрэм</strong> ажилладаг.</p>
+        <p>Биологийн бүтээмж: <strong>нийт анхдагч бүтээмж (NPP)</strong> = нийт фотосинтез - амьсгалын зарцуулалт.</p>
+        <p>Материалын эргэлт: C, N, P, S циклүүд. Хүлэмжийн хий: CO₂, CH₄, N₂O нэмэгдэж <strong>дэлхийн дулаарал</strong> болгож байна.</p>`,
+        facts: ["Нарны 1%-аас бага нь фотосинтезэд ордог", "Трофик 10%: дараагийн түвшинд", "Нитрогений мөчлөг: N₂ → NH₃ → NO₃⁻", "CO₂: 280→420 ppm (индустриас)"],
+        diagram: "energy"
+      },
+      {
+        id: "Экос.в",
+        title: "Популяцийн динамик ба Экологийн асуудал",
+        body: `<p>Популяцийн өсөлт: <strong>экспоненциаль</strong> (хязгааргүй нөхцөлд) ба <strong>логистик</strong> (байгалийн хязгаарт) гэсэн загвар.</p>
+        <p>Тэсвэрийн хязгаар (K): байгалийн орчин хамгийн ихдээ тэтгэж болох популяцийн хэмжээ. Хоол, ус, орон зай, өрсөлдөөн, мах идэгч нөлөөлнө.</p>
+        <p>Хүний нөлөө: ойн доройтол, усны бохирдол, биологийн олон янз байдлын бууралт, уур амьсгалын өөрчлөлт — <strong>тогтвортой хөгжлийн</strong> асуудал.</p>`,
+        facts: ["Дэлхийн хүн ам 2024: 8 тэрбум+", "100 жилд 1 зүйл устана (байгалийн)", "Биологийн олон янз: 8.7 сая зүйл (тооцоо)", "Озоны давхарга: CFC нөлөөлнө"],
+        diagram: "population"
+      }
+    ]
+  }
+];
+
+// ─── SVG DIAGRAMS ───
+function getDiagram(type) {
+  const diagrams = {
+    water: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <circle cx="140" cy="80" r="32" fill="rgba(74,222,128,0.15)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="140" y="85" fill="#4ade80" font-size="13" text-anchor="middle" font-family="Space Mono">O</text>
+      <circle cx="90" cy="130" r="22" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.6)" stroke-width="1"/>
+      <circle cx="190" cy="130" r="22" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.6)" stroke-width="1"/>
+      <text x="90" y="135" fill="#86efac" font-size="11" text-anchor="middle" font-family="Space Mono">H</text>
+      <text x="190" y="135" fill="#86efac" font-size="11" text-anchor="middle" font-family="Space Mono">H</text>
+      <line x1="108" y1="100" x2="118" y2="112" stroke="rgba(74,222,128,0.5)" stroke-width="1.5"/>
+      <line x1="172" y1="100" x2="162" y2="112" stroke="rgba(74,222,128,0.5)" stroke-width="1.5"/>
+      <text x="140" y="178" fill="#4ade80" font-size="9" text-anchor="middle" font-family="Space Mono" letter-spacing="1">105° — ТУЙЛТ МОЛЕКУЛ</text>
+      <path d="M140 48 C140 30, 165 20, 180 30" stroke="rgba(74,222,128,0.4)" stroke-width="1" stroke-dasharray="3,3" fill="none"/>
+      <text x="185" y="22" fill="#6b8f71" font-size="8" font-family="Space Mono">δ-</text>
+      <text x="75" y="140" fill="#6b8f71" font-size="8" font-family="Space Mono">δ+</text>
+      <text x="195" y="140" fill="#6b8f71" font-size="8" font-family="Space Mono">δ+</text>
+    </svg>`,
+
+    sugar: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <rect x="20" y="60" width="70" height="30" rx="4" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.4)" stroke-width="1"/>
+      <text x="55" y="80" fill="#86efac" font-size="9" text-anchor="middle" font-family="Space Mono">Глюкоз</text>
+      <rect x="20" y="100" width="70" height="30" rx="4" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.4)" stroke-width="1"/>
+      <text x="55" y="120" fill="#86efac" font-size="9" text-anchor="middle" font-family="Space Mono">Глюкоз</text>
+      <path d="M90 90 Q120 90 140 90" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arr)"/>
+      <rect x="150" y="70" width="80" height="60" rx="4" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.5)" stroke-width="1.5"/>
+      <text x="190" y="95" fill="#4ade80" font-size="9" text-anchor="middle" font-family="Space Mono">Мальтоз</text>
+      <text x="190" y="112" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">дисахарид</text>
+      <text x="120" y="82" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">-H₂O</text>
+      <text x="140" y="170" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">КОНДЕНСАЦИЙН УРВАЛ</text>
+      <text x="30" y="158" fill="#6b8f71" font-size="7" font-family="Space Mono">МОНО</text>
+      <text x="160" y="158" fill="#6b8f71" font-size="7" font-family="Space Mono">ДИСАХАРИД</text>
+    </svg>`,
+
+    lipid: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <rect x="20" y="30" width="50" height="140" rx="4" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.5)" stroke-width="1"/>
+      <text x="45" y="105" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">Гли</text>
+      <text x="45" y="116" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">церол</text>
+      <line x1="70" y1="60" x2="100" y2="60" stroke="rgba(74,222,128,0.4)" stroke-dasharray="2,2"/>
+      <line x1="70" y1="100" x2="100" y2="100" stroke="rgba(74,222,128,0.4)" stroke-dasharray="2,2"/>
+      <line x1="70" y1="140" x2="100" y2="140" stroke="rgba(74,222,128,0.4)" stroke-dasharray="2,2"/>
+      <rect x="100" y="48" width="120" height="24" rx="3" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.3)"/>
+      <rect x="100" y="88" width="120" height="24" rx="3" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.3)"/>
+      <rect x="100" y="128" width="120" height="24" rx="3" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.3)"/>
+      <text x="160" y="63" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">Тосны хүчил</text>
+      <text x="160" y="103" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">Тосны хүчил</text>
+      <text x="160" y="143" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">Тосны хүчил</text>
+      <text x="140" y="182" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ТРИГЛИЦЕРИД</text>
+    </svg>`,
+
+    protein: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <circle cx="60" cy="100" r="28" fill="rgba(74,222,128,0.08)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="60" y="96" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">Анхдагч</text>
+      <text x="60" y="108" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">дараалал</text>
+      <path d="M90 100 Q105 60 120 80 Q135 100 150 80" stroke="#4ade80" stroke-width="1.5" fill="none"/>
+      <text x="120" y="56" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">α-helix</text>
+      <path d="M160 100 Q175 80 180 100 Q185 120 200 100 Q215 80 220 100" stroke="rgba(74,222,128,0.6)" stroke-width="1.2" fill="none"/>
+      <text x="195" y="56" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">β-sheet</text>
+      <circle cx="248" cy="80" r="18" fill="rgba(74,222,128,0.12)" stroke="rgba(74,222,128,0.5)" stroke-width="1"/>
+      <circle cx="248" cy="120" r="12" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.4)" stroke-width="1"/>
+      <text x="248" y="84" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">3-р</text>
+      <text x="248" y="124" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">4-р</text>
+      <text x="140" y="175" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">УУРГИЙН 4 БҮТЦИЙН ТҮВШИН</text>
+    </svg>`,
+
+    dna: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <path d="M80 20 C120 20, 120 180, 80 180" stroke="#4ade80" stroke-width="2" fill="none"/>
+      <path d="M180 20 C140 20, 140 180, 180 180" stroke="rgba(74,222,128,0.5)" stroke-width="2" fill="none"/>
+      ${[40,60,80,100,120,140,160].map((y, i) => `<line x1="88" y1="${y}" x2="172" y2="${y}" stroke="rgba(74,222,128,0.35)" stroke-width="1.5" stroke-dasharray="${i%2===0?'':'4,2'}"/>`).join('')}
+      <text x="55" y="105" fill="#4ade80" font-size="9" text-anchor="end" font-family="Space Mono">5'</text>
+      <text x="200" y="105" fill="#86efac" font-size="9" text-anchor="start" font-family="Space Mono">3'</text>
+      <text x="130" y="38" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">А = Т</text>
+      <text x="130" y="62" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">Г ≡ Ц</text>
+      <text x="140" y="175" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ДНХ ДАВХАР МУШГИА</text>
+    </svg>`,
+
+    enzyme: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <path d="M40 100 Q60 60 80 80 Q100 100 120 80 Q140 60 160 100 Q140 140 120 120 Q100 100 80 120 Q60 140 40 100Z" fill="rgba(74,222,128,0.08)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="100" y="104" fill="#86efac" font-size="9" text-anchor="middle" font-family="Space Mono">ЭНЗИМ</text>
+      <path d="M105 82 Q115 70 125 82" fill="rgba(0,0,0,0.3)" stroke="rgba(74,222,128,0.7)" stroke-width="1"/>
+      <text x="115" y="68" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">Идэвхтэй төв</text>
+      <rect x="175" y="78" width="30" height="24" rx="4" fill="rgba(74,222,128,0.2)" stroke="rgba(74,222,128,0.6)" stroke-width="1.5"/>
+      <text x="190" y="94" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">S</text>
+      <path d="M160 90 Q168 90 175 90" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="140" y="165" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ИДЭВХТЭЙ ТӨВ + СУБСТРАТ</text>
+    </svg>`,
+
+    enzymekinetics: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <line x1="40" y1="160" x2="240" y2="160" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <line x1="40" y1="20" x2="40" y2="160" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <path d="M40 155 Q80 154 110 140 Q140 120 160 95 Q180 70 200 60 Q220 52 240 50" stroke="#4ade80" stroke-width="2" fill="none"/>
+      <line x1="40" y1="50" x2="240" y2="50" stroke="rgba(74,222,128,0.25)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="245" y="54" fill="#6b8f71" font-size="8" font-family="Space Mono">Vmax</text>
+      <text x="140" y="175" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">[Субстрат]</text>
+      <text x="18" y="90" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono" transform="rotate(-90,18,90)">Хурд</text>
+      <text x="140" y="190" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">МИХАЭЛИС-МЕНТЕНИЙ ГРАФ</text>
+    </svg>`,
+
+    inhibitor: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <path d="M30 90 Q50 60 70 80 Q90 100 110 80 Q130 60 150 90 Q130 120 110 105 Q90 90 70 105 Q50 120 30 90Z" fill="rgba(74,222,128,0.07)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="90" y="94" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">Энзим</text>
+      <path d="M95 75 Q105 62 115 75" fill="rgba(0,0,0,0.3)" stroke="rgba(74,222,128,0.7)" stroke-width="1"/>
+      <rect x="100" y="52" width="22" height="20" rx="3" fill="rgba(255,100,100,0.15)" stroke="rgba(255,100,100,0.5)" stroke-width="1.5"/>
+      <text x="111" y="65" fill="#fca5a5" font-size="7" text-anchor="middle" font-family="Space Mono">I</text>
+      <text x="60" y="150" fill="#fca5a5" font-size="8" text-anchor="middle" font-family="Space Mono">Өрсөлдөөнт</text>
+      <path d="M160 90 Q180 60 200 80 Q220 100 240 80 Q250 70 260 80 Q250 110 240 100 Q220 88 200 100 Q180 115 160 90Z" fill="rgba(74,222,128,0.07)" stroke="rgba(74,222,128,0.5)" stroke-width="1.5"/>
+      <text x="210" y="94" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">Энзим</text>
+      <circle cx="217" cy="122" r="10" fill="rgba(255,100,100,0.15)" stroke="rgba(255,100,100,0.5)" stroke-width="1.5"/>
+      <text x="217" y="126" fill="#fca5a5" font-size="7" text-anchor="middle" font-family="Space Mono">I</text>
+      <text x="210" y="150" fill="#fca5a5" font-size="8" text-anchor="middle" font-family="Space Mono">Өрсөлдөөнгүй</text>
+    </svg>`,
+
+    prokaryote: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <ellipse cx="140" cy="100" rx="100" ry="60" fill="rgba(74,222,128,0.06)" stroke="#4ade80" stroke-width="1.5"/>
+      <ellipse cx="140" cy="100" rx="92" ry="52" fill="none" stroke="rgba(74,222,128,0.3)" stroke-width="1" stroke-dasharray="3,2"/>
+      <ellipse cx="120" cy="95" rx="30" ry="18" fill="rgba(74,222,128,0.15)" stroke="rgba(74,222,128,0.6)" stroke-width="1"/>
+      <text x="120" y="99" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">Нуклеоид</text>
+      <circle cx="80" cy="115" r="5" fill="rgba(74,222,128,0.3)" stroke="rgba(74,222,128,0.6)"/>
+      <circle cx="170" cy="80" r="5" fill="rgba(74,222,128,0.3)" stroke="rgba(74,222,128,0.6)"/>
+      <circle cx="165" cy="115" r="5" fill="rgba(74,222,128,0.3)" stroke="rgba(74,222,128,0.6)"/>
+      <text x="80" y="130" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">рибосом</text>
+      <path d="M40 100 Q25 90 15 70 Q10 50 20 40" stroke="rgba(74,222,128,0.5)" stroke-width="1.5" fill="none"/>
+      <text x="12" y="35" fill="#6b8f71" font-size="7" font-family="Space Mono">флагелл</text>
+      <text x="140" y="175" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ПРОКАРИОТ ЭС</text>
+    </svg>`,
+
+    eukaryote: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <ellipse cx="140" cy="100" rx="115" ry="75" fill="rgba(74,222,128,0.05)" stroke="#4ade80" stroke-width="1.5"/>
+      <ellipse cx="110" cy="90" rx="35" ry="25" fill="rgba(74,222,128,0.15)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="110" y="94" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">Цөм</text>
+      <ellipse cx="180" cy="115" rx="22" ry="14" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.5)" stroke-width="1"/>
+      <text x="180" y="119" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">Митохондри</text>
+      <rect x="60" y="115" width="35" height="20" rx="8" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.4)" stroke-width="1"/>
+      <text x="77" y="128" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">Гольджи</text>
+      <text x="140" y="182" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ЭУКАРИОТ ЭС</text>
+    </svg>`,
+
+    comparison: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <rect x="10" y="30" width="120" height="130" rx="4" fill="rgba(74,222,128,0.04)" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <rect x="150" y="30" width="120" height="130" rx="4" fill="rgba(74,222,128,0.04)" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <text x="70" y="50" fill="#4ade80" font-size="9" text-anchor="middle" font-family="Space Mono">Прокариот</text>
+      <text x="210" y="50" fill="#4ade80" font-size="9" text-anchor="middle" font-family="Space Mono">Эукариот</text>
+      ${['Цөмгүй','1–10мкм','70S рибосом','Прост'].map((t,i)=>`<text x="70" y="${68+i*18}" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">${t}</text>`).join('')}
+      ${['Цөмтэй','10–100мкм','80S рибосом','Органелл'].map((t,i)=>`<text x="210" y="${68+i*18}" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">${t}</text>`).join('')}
+      <line x1="140" y1="30" x2="140" y2="160" stroke="rgba(74,222,128,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="140" y="178" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ХАРЬЦУУЛАЛТ</text>
+    </svg>`,
+
+    membrane: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      ${[0,1,2,3,4,5,6,7,8].map(i=>`
+        <circle cx="${30+i*26}" cy="60" r="9" fill="rgba(74,222,128,0.25)" stroke="#4ade80" stroke-width="1"/>
+        <line x1="${30+i*26}" y1="69" x2="${26+i*26}" y2="90" stroke="rgba(74,222,128,0.5)" stroke-width="1.5"/>
+        <line x1="${30+i*26}" y1="69" x2="${34+i*26}" y2="90" stroke="rgba(74,222,128,0.5)" stroke-width="1.5"/>
+        <circle cx="${30+i*26}" cy="120" r="9" fill="rgba(74,222,128,0.25)" stroke="#4ade80" stroke-width="1"/>
+        <line x1="${26+i*26}" y1="90" x2="${30+i*26}" y2="111" stroke="rgba(74,222,128,0.5)" stroke-width="1.5"/>
+        <line x1="${34+i*26}" y1="90" x2="${30+i*26}" y2="111" stroke="rgba(74,222,128,0.5)" stroke-width="1.5"/>
+      `).join('')}
+      <text x="140" y="160" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ФОСФОЛИПИДИЙН ДАВХАР ДАВХАРГА</text>
+    </svg>`,
+
+    diffusion: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <line x1="140" y1="20" x2="140" y2="155" stroke="rgba(74,222,128,0.4)" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="140" y="15" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">мембран</text>
+      ${[40,60,80,100,120].map(y=>`<circle cx="${30+Math.random()*70|0}" cy="${y}" r="6" fill="rgba(74,222,128,0.2)" stroke="rgba(74,222,128,0.5)" stroke-width="1"/>`).join('')}
+      ${[50,75,100].map(y=>`<circle cx="${165+Math.random()*60|0}" cy="${y}" r="6" fill="rgba(74,222,128,0.2)" stroke="rgba(74,222,128,0.5)" stroke-width="1"/>`).join('')}
+      <path d="M110 88 Q125 88 135 88" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <text x="50" y="148" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">Өндөр [C]</text>
+      <text x="200" y="148" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">Бага [C]</text>
+      <text x="140" y="170" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ДИФФУЗ: ЭНЕРГИ ХЭРЭГГҮЙ</text>
+    </svg>`,
+
+    activetransport: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <line x1="140" y1="20" x2="140" y2="155" stroke="rgba(74,222,128,0.4)" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <rect x="122" y="60" width="36" height="60" rx="6" fill="rgba(74,222,128,0.12)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="140" y="94" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">насос</text>
+      <circle cx="90" cy="90" r="8" fill="rgba(74,222,128,0.2)" stroke="#4ade80"/>
+      <text x="90" y="94" fill="#4ade80" font-size="8" text-anchor="middle">Na</text>
+      <circle cx="190" cy="90" r="8" fill="rgba(74,222,128,0.2)" stroke="rgba(74,222,128,0.6)"/>
+      <text x="190" y="94" fill="#86efac" font-size="7" text-anchor="middle">K</text>
+      <path d="M98 90 Q115 90 122 80" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arr3)"/>
+      <path d="M158 100 Q170 90 182 90" stroke="rgba(74,222,128,0.6)" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <text x="60" y="130" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">3 Na⁺ гарна</text>
+      <text x="210" y="130" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">2 K⁺ орно</text>
+      <text x="140" y="170" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">Na⁺/K⁺ НАСОС — АТФ ШААРДАНА</text>
+    </svg>`,
+
+    cellcycle: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <circle cx="140" cy="100" r="70" fill="none" stroke="rgba(74,222,128,0.2)" stroke-width="1"/>
+      <path d="M140 30 A70 70 0 0 1 210 100" stroke="#4ade80" stroke-width="3" fill="none"/>
+      <path d="M210 100 A70 70 0 0 1 140 170" stroke="rgba(74,222,128,0.6)" stroke-width="3" fill="none"/>
+      <path d="M140 170 A70 70 0 0 1 80 68" stroke="rgba(74,222,128,0.4)" stroke-width="3" fill="none"/>
+      <path d="M80 68 A70 70 0 0 1 140 30" stroke="rgba(74,222,128,0.2)" stroke-width="3" fill="none"/>
+      <text x="190" y="60" fill="#4ade80" font-size="8" font-family="Space Mono">G1</text>
+      <text x="220" y="115" fill="#4ade80" font-size="8" font-family="Space Mono">S</text>
+      <text x="170" y="165" fill="#86efac" font-size="8" font-family="Space Mono">G2</text>
+      <text x="50" y="110" fill="#86efac" font-size="8" font-family="Space Mono">M</text>
+      <text x="140" y="104" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">Мөчлөг</text>
+    </svg>`,
+
+    mitosis: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      ${[['Профаз',55,90,'Хромосом харагдана'],['Метафаз',130,90,'Дунд хавтгайд'],['Анафаз',205,90,'Туйл руу'],].map(([n,cx,cy,sub])=>`
+        <circle cx="${cx}" cy="${cy}" r="32" fill="rgba(74,222,128,0.06)" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+        <text x="${cx}" y="${cy-4}" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">${n}</text>
+        <text x="${cx}" y="${cy+8}" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">${sub}</text>
+      `).join('')}
+      <path d="M87 90 Q100 90 98 90" stroke="#4ade80" stroke-width="1" stroke-dasharray="2,2"/>
+      <path d="M162 90 Q175 90 173 90" stroke="#4ade80" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="140" y="165" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">МИТОЗ → 2 диплоид эс (2n)</text>
+    </svg>`,
+
+    meiosis: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <circle cx="140" cy="50" r="28" fill="rgba(74,222,128,0.1)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="140" y="54" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">2n</text>
+      <line x1="112" y1="78" x2="80" y2="115" stroke="rgba(74,222,128,0.4)" stroke-width="1.5"/>
+      <line x1="168" y1="78" x2="200" y2="115" stroke="rgba(74,222,128,0.4)" stroke-width="1.5"/>
+      <circle cx="80" cy="130" r="20" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.4)" stroke-width="1"/>
+      <circle cx="200" cy="130" r="20" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.4)" stroke-width="1"/>
+      <text x="80" y="134" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">n</text>
+      <text x="200" y="134" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">n</text>
+      <line x1="65" y1="152" x2="50" y2="175" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <line x1="95" y1="152" x2="110" y2="175" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <line x1="185" y1="152" x2="170" y2="175" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <line x1="215" y1="152" x2="230" y2="175" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <text x="140" y="188" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">МЕЙОЗ → 4 гаплоид эс (n)</text>
+    </svg>`,
+
+    replication: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <path d="M40 90 C80 90 80 90 120 90" stroke="#4ade80" stroke-width="2" fill="none"/>
+      <path d="M40 100 C80 100 80 100 120 100" stroke="rgba(74,222,128,0.5)" stroke-width="2" fill="none"/>
+      <circle cx="120" cy="95" r="8" fill="rgba(74,222,128,0.2)" stroke="#4ade80"/>
+      <text x="120" y="99" fill="#4ade80" font-size="7" text-anchor="middle">H</text>
+      <path d="M128 88 C160 70 180 60 220 55" stroke="#4ade80" stroke-width="1.5" fill="none"/>
+      <path d="M128 102 C160 120 180 130 220 135" stroke="rgba(74,222,128,0.5)" stroke-width="1.5" fill="none"/>
+      <path d="M145 68 C165 65 185 62 210 60" stroke="rgba(74,222,128,0.3)" stroke-width="1" stroke-dasharray="2,2"/>
+      <path d="M145 122 C165 125 185 128 210 130" stroke="rgba(74,222,128,0.3)" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="50" y="75" fill="#6b8f71" font-size="7" font-family="Space Mono">Хуучин гинж</text>
+      <text x="180" y="48" fill="#4ade80" font-size="7" font-family="Space Mono">Шинэ гинж</text>
+      <text x="140" y="165" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ДНХ РЕПЛИКАЦИ — ХАГАС ХАМГААЛАГДСАН</text>
+    </svg>`,
+
+    transcription: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <rect x="20" y="55" width="200" height="16" rx="3" fill="rgba(74,222,128,0.08)" stroke="#4ade80" stroke-width="1"/>
+      <rect x="20" y="75" width="200" height="16" rx="3" fill="rgba(74,222,128,0.05)" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <text x="225" y="67" fill="#4ade80" font-size="8" font-family="Space Mono">ДНХ</text>
+      <rect x="40" y="110" width="140" height="14" rx="3" fill="rgba(74,222,128,0.15)" stroke="rgba(74,222,128,0.7)" stroke-width="1.5"/>
+      <text x="115" y="121" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">мРНХ</text>
+      <path d="M110 91 Q110 100 110 110" stroke="rgba(74,222,128,0.5)" stroke-width="1.5" marker-end="url(#arr5)"/>
+      <circle cx="85" cy="72" r="10" fill="rgba(74,222,128,0.2)" stroke="#4ade80" stroke-width="1"/>
+      <text x="85" y="76" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">РНХ</text>
+      <text x="85" y="88" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">пол</text>
+      <text x="140" y="163" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ТРАНСКРИПЦ: ДНХ → мРНХ</text>
+    </svg>`,
+
+    translation: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <rect x="20" y="85" width="200" height="14" rx="3" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.5)" stroke-width="1"/>
+      <text x="230" y="95" fill="#86efac" font-size="8" font-family="Space Mono">мРНХ</text>
+      <rect x="60" y="50" width="100" height="40" rx="6" fill="rgba(74,222,128,0.08)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="110" y="73" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">Рибосом</text>
+      <path d="M90 80 L80 100" stroke="rgba(74,222,128,0.4)" stroke-width="1.5"/>
+      <path d="M100 80 L95 100" stroke="rgba(74,222,128,0.4)" stroke-width="1.5"/>
+      <circle cx="140" cy="45" r="12" fill="rgba(74,222,128,0.15)" stroke="rgba(74,222,128,0.6)"/>
+      <text x="140" y="49" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">tРНХ</text>
+      <path d="M140 57 L130 70" stroke="rgba(74,222,128,0.5)" stroke-width="1"/>
+      <text x="140" y="163" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ТРАНСЛЯЦ: мРНХ → Уураг</text>
+    </svg>`,
+
+    xylem: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <rect x="80" y="20" width="30" height="140" rx="4" fill="rgba(74,222,128,0.08)" stroke="#4ade80" stroke-width="1.5"/>
+      <rect x="150" y="20" width="30" height="140" rx="4" fill="rgba(74,222,128,0.12)" stroke="rgba(74,222,128,0.6)" stroke-width="1.5"/>
+      <path d="M95 120 Q95 70 95 30" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arrw)"/>
+      <path d="M165 60 Q165 90 165 150" stroke="rgba(74,222,128,0.6)" stroke-width="1.5"/>
+      <path d="M165 100 Q165 80 165 60" stroke="rgba(74,222,128,0.6)" stroke-width="1"/>
+      <text x="95" y="172" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">Ксилем</text>
+      <text x="165" y="172" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">Флоэм</text>
+      <text x="95" y="12" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">Ус↑</text>
+      <text x="165" y="12" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">Сахар↕</text>
+    </svg>`,
+
+    transport: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <path d="M20 170 Q60 165 80 140 Q100 115 140 90 Q180 65 220 40 Q240 30 260 25" stroke="#4ade80" stroke-width="2" fill="none"/>
+      <text x="20" y="185" fill="#6b8f71" font-size="8" font-family="Space Mono">Үндэс</text>
+      <text x="245" y="20" fill="#6b8f71" font-size="8" font-family="Space Mono">Навч</text>
+      ${[100,140,180].map((x,i)=>`
+        <circle cx="${x}" cy="${140-i*30}" r="5" fill="rgba(74,222,128,0.3)" stroke="rgba(74,222,128,0.7)"/>
+        <text x="${x+10}" y="${138-i*30}" fill="#6b8f71" font-size="7" font-family="Space Mono">H₂O</text>
+      `).join('')}
+      <text x="140" y="188" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ТРАНСПИРАЦИЙН УРСГАЛ</text>
+    </svg>`,
+
+    phloem: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <ellipse cx="140" cy="40" rx="50" ry="20" fill="rgba(74,222,128,0.1)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="140" y="44" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">Навч (ачааллах)</text>
+      <path d="M120 60 Q100 90 90 130" stroke="rgba(74,222,128,0.6)" stroke-width="1.5"/>
+      <path d="M160 60 Q180 90 190 130" stroke="rgba(74,222,128,0.6)" stroke-width="1.5"/>
+      <ellipse cx="140" cy="150" rx="50" ry="18" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.4)" stroke-width="1"/>
+      <text x="140" y="154" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">Үндэс (буулгах)</text>
+      <text x="65" y="100" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">Сахароз</text>
+      <text x="215" y="100" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">урсгал</text>
+    </svg>`,
+
+    heart: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <path d="M140 170 Q80 130 60 100 Q40 70 60 50 Q80 30 100 40 Q120 50 140 70 Q160 50 180 40 Q200 30 220 50 Q240 70 220 100 Q200 130 140 170Z" fill="rgba(74,222,128,0.08)" stroke="#4ade80" stroke-width="1.5"/>
+      <line x1="140" y1="70" x2="140" y2="150" stroke="rgba(74,222,128,0.3)" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="95" y="90" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">Баруун</text>
+      <text x="185" y="90" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">Зүүн</text>
+      <text x="100" y="110" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">тосгуур</text>
+      <text x="180" y="110" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">тосгуур</text>
+      <text x="100" y="135" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">ховдол</text>
+      <text x="180" y="135" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">ховдол</text>
+      <text x="140" y="183" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ЗҮРХНИЙ 4 ТАСАЛГАА</text>
+    </svg>`,
+
+    blood: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <ellipse cx="55" cy="80" rx="30" ry="20" fill="rgba(74,222,128,0.15)" stroke="#4ade80" stroke-width="1.5"/>
+      <ellipse cx="55" cy="80" rx="18" ry="10" fill="rgba(0,0,0,0.2)" stroke="rgba(74,222,128,0.4)" stroke-width="1"/>
+      <text x="55" y="110" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">Улаан эс</text>
+      <circle cx="140" cy="80" r="22" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.5)" stroke-width="1.5"/>
+      <circle cx="128" cy="72" r="8" fill="rgba(74,222,128,0.2)" stroke="rgba(74,222,128,0.5)"/>
+      <text x="140" y="84" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">Цагаан эс</text>
+      <text x="140" y="110" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">(лейкоцит)</text>
+      <circle cx="220" cy="80" r="10" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.4)"/>
+      <circle cx="235" cy="75" r="7" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.4)"/>
+      <text x="225" y="105" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">Ялтас</text>
+      <text x="140" y="158" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ЦУСНЫ ГУРВАН ЭСИЙН ЭЛЕМЕНТ</text>
+    </svg>`,
+
+    gasexchange: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <ellipse cx="100" cy="100" rx="60" ry="70" fill="rgba(74,222,128,0.06)" stroke="rgba(74,222,128,0.3)" stroke-width="1.5"/>
+      <ellipse cx="180" cy="100" rx="60" ry="70" fill="rgba(74,222,128,0.06)" stroke="rgba(74,222,128,0.3)" stroke-width="1.5"/>
+      <text x="100" y="104" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">Уушиг</text>
+      <text x="180" y="104" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">Капилляр</text>
+      <path d="M125 85 Q140 85 155 80" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arrg)"/>
+      <path d="M155 115 Q140 115 125 120" stroke="rgba(74,222,128,0.5)" stroke-width="1.5" marker-end="url(#arrg2)"/>
+      <text x="135" y="78" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">O₂</text>
+      <text x="140" y="128" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">CO₂</text>
+      <text x="140" y="185" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">АЛЬВЕОЛ ДАХЬ ХИЙН СОЛИЛЦОО</text>
+    </svg>`,
+
+    lungs: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <path d="M140 20 Q140 50 140 80" stroke="#4ade80" stroke-width="2" fill="none"/>
+      <text x="150" y="55" fill="#6b8f71" font-size="7" font-family="Space Mono">мөгөөрс</text>
+      <path d="M140 80 Q100 90 70 120 Q50 140 55 165 Q60 185 90 185 Q120 185 130 165 Q135 150 140 130" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.4)" stroke-width="1.5"/>
+      <path d="M140 80 Q180 90 210 120 Q230 140 225 165 Q220 185 190 185 Q160 185 150 165 Q145 150 140 130" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.4)" stroke-width="1.5"/>
+      ${[[75,140],[95,160],[170,145],[195,165],[140,130]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="rgba(74,222,128,0.15)" stroke="rgba(74,222,128,0.4)"/>`).join('')}
+      <text x="75" y="142" fill="#6b8f71" font-size="5" text-anchor="middle">альв</text>
+      <text x="140" y="188" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ХҮНИЙ УУШИГНЫ БҮТЭЦ</text>
+    </svg>`,
+
+    pathogen: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <circle cx="70" cy="90" r="30" fill="rgba(74,222,128,0.08)" stroke="#4ade80" stroke-width="1.5"/>
+      ${[0,45,90,135,180,225,270,315].map(a=>`<line x1="${70+30*Math.cos(a*Math.PI/180)}" y1="${90+30*Math.sin(a*Math.PI/180)}" x2="${70+42*Math.cos(a*Math.PI/180)}" y2="${90+42*Math.sin(a*Math.PI/180)}" stroke="rgba(74,222,128,0.5)" stroke-width="1.5"/>`).join('')}
+      <text x="70" y="94" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">Бактери</text>
+      <text x="70" y="140" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">Прокариот</text>
+      <rect x="140" y="65" width="90" height="50" rx="6" fill="rgba(74,222,128,0.05)" stroke="rgba(74,222,128,0.4)" stroke-width="1.5"/>
+      <ellipse cx="185" cy="90" rx="18" ry="12" fill="rgba(74,222,128,0.15)" stroke="#4ade80" stroke-width="1"/>
+      ${[[-25,0],[-15,-18],[-15,18],[25,0],[15,-18],[15,18]].map(([dx,dy])=>`<line x1="${185+dx*0.8}" y1="${90+dy*0.6}" x2="${185+dx}" y2="${90+dy}" stroke="rgba(74,222,128,0.5)" stroke-width="1.2"/>`).join('')}
+      <text x="185" y="128" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">Вирус</text>
+      <text x="140" y="162" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ӨВЧИН ҮҮСГЭГЧ</text>
+    </svg>`,
+
+    antibiotic: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <circle cx="90" cy="90" r="45" fill="rgba(74,222,128,0.08)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="90" y="86" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">Бактери</text>
+      <text x="90" y="100" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">Эсийн хана</text>
+      <ellipse cx="90" cy="90" rx="32" ry="22" fill="rgba(0,0,0,0.2)" stroke="rgba(74,222,128,0.3)" stroke-width="1" stroke-dasharray="3,2"/>
+      <circle cx="200" cy="55" r="18" fill="rgba(255,200,50,0.1)" stroke="rgba(255,200,50,0.5)" stroke-width="1.5"/>
+      <text x="200" y="59" fill="#fde68a" font-size="7" text-anchor="middle" font-family="Space Mono">Антиб</text>
+      <path d="M182 65 Q160 75 140 85" stroke="rgba(255,200,50,0.5)" stroke-width="1.5" marker-end="url(#arrab)"/>
+      <line x1="70" y1="70" x2="110" y2="110" stroke="rgba(255,100,100,0.5)" stroke-width="2"/>
+      <line x1="110" y1="70" x2="70" y2="110" stroke="rgba(255,100,100,0.5)" stroke-width="2"/>
+      <text x="90" y="152" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">АНТИБИОТИК ЭСИЙН ХАНА СААТУУЛНА</text>
+    </svg>`,
+
+    disease: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <rect x="20" y="30" width="100" height="120" rx="4" fill="rgba(74,222,128,0.05)" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <rect x="150" y="30" width="110" height="120" rx="4" fill="rgba(74,222,128,0.05)" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <text x="70" y="52" fill="#4ade80" font-size="9" text-anchor="middle" font-family="Space Mono">Халдварт</text>
+      <text x="205" y="52" fill="#4ade80" font-size="9" text-anchor="middle" font-family="Space Mono">Халдварт бус</text>
+      ${['Сүрьеэ','Томуу','ДОХ','Хумхаа'].map((t,i)=>`<text x="70" y="${68+i*18}" fill="#6b8f71" font-size="8" text-anchor="middle" font-family="Space Mono">${t}</text>`).join('')}
+      ${['Зүрхний өвчин','Хавдар','Чихрийн шижин','Амьсгалын'].map((t,i)=>`<text x="205" y="${68+i*18}" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">${t}</text>`).join('')}
+    </svg>`,
+
+    immune: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <circle cx="80" cy="80" r="35" fill="rgba(74,222,128,0.08)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="80" y="76" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">В-лимфо</text>
+      <text x="80" y="90" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">цит</text>
+      <circle cx="200" cy="80" r="35" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.5)" stroke-width="1.5"/>
+      <text x="200" y="76" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">Т-лимфо</text>
+      <text x="200" y="90" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">цит</text>
+      <path d="M100 95 Q140 115 160 95" stroke="#4ade80" stroke-width="1" stroke-dasharray="2,2" fill="none"/>
+      <text x="140" y="130" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">Хуморальный</text>
+      <text x="80" y="130" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">Антибиет</text>
+      <text x="200" y="130" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">Эсийн</text>
+      <text x="140" y="170" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ТОДОРХОЙ ДАРХЛАА</text>
+    </svg>`,
+
+    antibody: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <path d="M140 40 L100 90 L80 160 L120 160 L140 110 L160 160 L200 160 L180 90 Z" fill="rgba(74,222,128,0.08)" stroke="#4ade80" stroke-width="1.5"/>
+      <circle cx="100" cy="88" r="14" fill="rgba(74,222,128,0.2)" stroke="#4ade80" stroke-width="1"/>
+      <circle cx="180" cy="88" r="14" fill="rgba(74,222,128,0.2)" stroke="#4ade80" stroke-width="1"/>
+      <text x="100" y="92" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">Fab</text>
+      <text x="180" y="92" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">Fab</text>
+      <text x="140" y="150" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">Fc</text>
+      <text x="140" y="30" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">Антигений холбох хэсэг</text>
+      <line x1="100" y1="74" x2="86" y2="50" stroke="rgba(74,222,128,0.4)" stroke-width="1" stroke-dasharray="2,2"/>
+      <line x1="180" y1="74" x2="194" y2="50" stroke="rgba(74,222,128,0.4)" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="140" y="182" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">Y-ХЭЛБЭРТ АНТИБИЕТ</text>
+    </svg>`,
+
+    vaccine: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <rect x="60" y="40" width="20" height="80" rx="4" fill="rgba(74,222,128,0.1)" stroke="#4ade80" stroke-width="1.5"/>
+      <rect x="64" y="36" width="12" height="8" rx="2" fill="rgba(74,222,128,0.2)" stroke="rgba(74,222,128,0.5)"/>
+      <line x1="80" y1="80" x2="105" y2="80" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arrv)"/>
+      <path d="M120 80 L130 60 L150 80 L130 100 Z" fill="rgba(74,222,128,0.15)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="135" y="84" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">В</text>
+      <circle cx="200" cy="55" r="16" fill="rgba(74,222,128,0.12)" stroke="rgba(74,222,128,0.5)" stroke-width="1"/>
+      <circle cx="200" cy="105" r="16" fill="rgba(74,222,128,0.12)" stroke="rgba(74,222,128,0.5)" stroke-width="1"/>
+      <text x="200" y="58" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">Санамж</text>
+      <text x="200" y="108" fill="#86efac" font-size="7" text-anchor="middle" font-family="Space Mono">Плазма</text>
+      <line x1="155" y1="72" x2="184" y2="60" stroke="rgba(74,222,128,0.4)" stroke-width="1"/>
+      <line x1="155" y1="88" x2="184" y2="100" stroke="rgba(74,222,128,0.4)" stroke-width="1"/>
+      <text x="140" y="155" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ВАКЦИН → САНАМЖИЙН ЭС</text>
+    </svg>`,
+
+    ecosystem: `<svg class="bio-svg" viewBox="0 0 280 200" fill="none">
+      <rect x="80" y="20" width="120" height="28" rx="4" fill="rgba(74,222,128,0.15)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="140" y="38" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">Үйлдвэрлэгч (ургамал)</text>
+      <rect x="95" y="68" width="90" height="26" rx="4" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.5)" stroke-width="1"/>
+      <text x="140" y="84" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">1-р хэрэглэгч</text>
+      <rect x="105" y="114" width="70" height="26" rx="4" fill="rgba(74,222,128,0.07)" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <text x="140" y="130" fill="#86efac" font-size="8" text-anchor="middle" font-family="Space Mono">2-р хэрэглэгч</text>
+      <rect x="115" y="160" width="50" height="24" rx="4" fill="rgba(74,222,128,0.04)" stroke="rgba(74,222,128,0.2)" stroke-width="1"/>
+      <text x="140" y="175" fill="#6b8f71" font-size="7" text-anchor="middle" font-family="Space Mono">3-р хэрэглэгч</text>
+      <path d="M140 48 L140 68" stroke="rgba(74,222,128,0.4)" stroke-width="1.5" marker-end="url(#arrecos)"/>
+      <path d="M140 94 L140 114" stroke="rgba(74,222,128,0.3)" stroke-width="1.5" marker-end="url(#arrecos2)"/>
+      <path d="M140 140 L140 160" stroke="rgba(74,222,128,0.2)" stroke-width="1.5" marker-end="url(#arrecos3)"/>
+      <text x="240" y="100" fill="#6b8f71" font-size="7" font-family="Space Mono">10%</text>
+      <text x="240" y="115" fill="#6b8f71" font-size="7" font-family="Space Mono">дүрэм</text>
+    </svg>`,
+
+    energy: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <circle cx="50" cy="90" r="28" fill="rgba(255,220,50,0.08)" stroke="rgba(255,220,50,0.4)" stroke-width="1.5"/>
+      <text x="50" y="86" fill="#fde68a" font-size="8" text-anchor="middle" font-family="Space Mono">Нар</text>
+      <text x="50" y="98" fill="#fde68a" font-size="7" text-anchor="middle" font-family="Space Mono">1% → фото</text>
+      <path d="M78 90 Q95 90 110 90" stroke="#fde68a" stroke-width="1.5" marker-end="url(#arren)"/>
+      <rect x="110" y="70" width="50" height="40" rx="4" fill="rgba(74,222,128,0.12)" stroke="#4ade80" stroke-width="1.5"/>
+      <text x="135" y="90" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">Фото-</text>
+      <text x="135" y="102" fill="#4ade80" font-size="7" text-anchor="middle" font-family="Space Mono">синтез</text>
+      <path d="M160 90 Q175 90 190 80" stroke="rgba(74,222,128,0.5)" stroke-width="1.5" marker-end="url(#arren2)"/>
+      <path d="M160 90 Q175 90 190 100" stroke="rgba(74,222,128,0.3)" stroke-width="1.5" marker-end="url(#arren3)"/>
+      <text x="210" y="78" fill="#86efac" font-size="7" font-family="Space Mono">Хэрэглэгч</text>
+      <text x="205" y="105" fill="#6b8f71" font-size="7" font-family="Space Mono">Задлагч</text>
+      <text x="140" y="160" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ЭНЕРГИЙН УРСГАЛ</text>
+    </svg>`,
+
+    population: `<svg class="bio-svg" viewBox="0 0 280 180" fill="none">
+      <line x1="40" y1="150" x2="240" y2="150" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <line x1="40" y1="20" x2="40" y2="150" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+      <path d="M50 145 Q70 140 90 125 Q110 105 130 80 Q150 55 170 40 Q190 30 210 28 Q225 26 235 26" stroke="rgba(74,222,128,0.4)" stroke-width="1.5" fill="none" stroke-dasharray="4,3"/>
+      <path d="M50 145 Q70 140 90 130 Q110 118 130 100 Q150 80 170 60 Q190 45 210 38 Q230 35 240 34" stroke="#4ade80" stroke-width="2" fill="none"/>
+      <line x1="40" y1="28" x2="240" y2="28" stroke="rgba(74,222,128,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="245" y="32" fill="#6b8f71" font-size="7" font-family="Space Mono">K</text>
+      <text x="55" y="145" fill="#4ade80" font-size="8" font-family="Space Mono">—</text>
+      <text x="55" y="160" fill="#4ade80" font-size="7" font-family="Space Mono">Логистик</text>
+      <text x="145" y="73" fill="#6b8f71" font-size="7" font-family="Space Mono">- - Эксп.</text>
+      <text x="140" y="168" fill="#4ade80" font-size="8" text-anchor="middle" font-family="Space Mono">ПОПУЛЯЦИЙН ӨСӨЛТИЙН ЗАГВАР</text>
+    </svg>`
+  };
+  return diagrams[type] || diagrams['water'];
+}
+
+// ─── RENDER HOME ───
+function renderHome() {
+  const grid = document.getElementById('topicsGrid');
+  grid.innerHTML = '';
+  topics.forEach((topic, i) => {
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.style.animationDelay = `${i * 0.04}s`;
+    card.innerHTML = `
+      <div class="topic-num">
+        <span>${String(i+1).padStart(2,'0')}</span>
+        <svg class="topic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M7 17L17 7M17 7H7M17 7v10"/>
+        </svg>
+      </div>
+      <span class="topic-icon">${topic.icon}</span>
+      <div class="topic-title">${topic.title}</div>
+      <div class="topic-desc">${topic.desc}</div>
+      <div class="topic-tags">${topic.tags.map(t=>`<span class="topic-tag">${t}</span>`).join('')}</div>
+    `;
+    card.addEventListener('click', () => openTopic(topic));
+    grid.appendChild(card);
+  });
+}
+
+// ─── OPEN TOPIC ───
+function openTopic(topic) {
+  document.getElementById('home-view').style.display = 'none';
+  document.getElementById('detail-view').style.display = 'block';
+  document.getElementById('navBack').style.display = 'flex';
+  window.scrollTo(0, 0);
+
+  // Hero
+  document.getElementById('detailHero').innerHTML = `
+    <div class="detail-num">${String(topics.indexOf(topic)+1).padStart(2,'0')} / БИОЛОГИ XI</div>
+    <div class="detail-title">${topic.icon} ${topic.title}</div>
+    <div class="detail-intro">${topic.intro}</div>
+  `;
+
+  // Subtopics
+  const container = document.getElementById('subtopicsContainer');
+  container.innerHTML = '';
+  topic.subtopics.forEach((sub, idx) => {
+    const el = document.createElement('div');
+    el.className = 'subtopic';
+    const isOdd = idx % 2 === 1;
+    el.innerHTML = `
+      <div ${isOdd ? 'style="order:2"' : ''}>
+        <div class="subtopic-label">${sub.id}</div>
+        <div class="subtopic-title">${sub.title}</div>
+        <div class="subtopic-body">${sub.body}</div>
+        <div class="key-facts">
+          <div class="key-facts-title">Гол баримт</div>
+          <ul>${sub.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
+        </div>
+      </div>
+      <div class="subtopic-visual" ${isOdd ? 'style="order:1"' : ''}>
+        <div class="diagram-title">— ДИАГРАМ —</div>
+        ${getDiagram(sub.diagram)}
+      </div>
+    `;
+    container.appendChild(el);
+  });
+
+  // Animate subtopics with IntersectionObserver
+  setTimeout(() => {
+    const items = container.querySelectorAll('.subtopic');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    items.forEach(item => observer.observe(item));
+  }, 100);
+}
+
+// ─── GO HOME ───
+function goHome() {
+  document.getElementById('home-view').style.display = 'block';
+  document.getElementById('detail-view').style.display = 'none';
+  document.getElementById('navBack').style.display = 'none';
+  window.scrollTo(0,0);
+}
+
+// ─── PROGRESS BAR ───
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = height ? (winScroll / height) * 100 : 0;
+  document.getElementById('progressLine').style.width = scrolled + '%';
+});
+
+// ─── INIT ───
+renderHome();
+</script>
+</body>
+</html>
